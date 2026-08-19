@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Neobrutalist Signup</title>
-  <link rel="stylesheet" href="../css/signup.css">
+  <title>SIH | Create account</title>
+  <link rel="stylesheet" href="/css/signup.css">
 </head>
 <body>
 
@@ -23,7 +23,7 @@
         Create your account and let's get started.
       </p>
 
-      <form>
+      <form data-auth-form="signup" novalidate>
 
         <div class="form-row">
           <div class="form-group">
@@ -31,7 +31,7 @@
             <input
               type="text"
               id="first-name"
-              name="first-name"
+              name="firstName"
               placeholder="John"
               required
             >
@@ -42,7 +42,7 @@
             <input
               type="text"
               id="last-name"
-              name="last-name"
+              name="lastName"
               placeholder="Doe"
               required
             >
@@ -84,12 +84,13 @@
         <button type="submit">
           CREATE ACCOUNT →
         </button>
+        <p class="form-message" role="status" aria-live="polite"></p>
 
       </form>
 
       <div class="login-link">
         <span>Already have an account?</span>
-        <a href="login.html">LOG IN</a>
+        <a href="/login">LOG IN</a>
       </div>
 
     </div>
@@ -100,5 +101,6 @@
 
   </main>
 
+  <script src="/js/auth.js" defer></script>
 </body>
 </html>
