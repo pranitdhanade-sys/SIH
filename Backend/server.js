@@ -1,12 +1,29 @@
 const express = require("express");
 const path = require("path");
+const session = require("express-session");
+require("dotenv").config();
+
+const authRouter = require("./routes/auth");
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 // Parse form data
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || "development-only-secret-change-me",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 1000 * 60 * 60 * 24
+    }
+  })
+);
 
 // Paths
 const frontendPath = path.join(__dirname, "..", "Frontend");
@@ -15,6 +32,13 @@ const cssPath = path.join(frontendPath, "css");
 
 // Serve CSS
 app.use("/css", express.static(cssPath));
+app.use("/js", express.static(path.join(frontendPath, "js")));
+
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
+app.use("/api/auth", authRouter);
 
 // Home
 app.get("/", (req, res) => {
@@ -36,34 +60,8 @@ app.get("/about", (req, res) => {
   res.sendFile(path.join(htmlPath, "about.html"));
 });
 
-// Login form
-app.post("/login", (req, res) => {
-  const { email, password } = req.body;
-
-  console.log("Login attempt:", email);
-
-  if (!email || !password) {
-    return res.status(400).send("Email and password are required.");
-  }
-
-  res.send("Login successful!");
-});
-
-// Signup form
-app.post("/signup", (req, res) => {
-  const { firstName, lastName, email, password } = req.body;
-
-  console.log("Signup:", {
-    firstName,
-    lastName,
-    email
-  });
-
-  if (!firstName || !lastName || !email || !password) {
-    return res.status(400).send("All fields are required.");
-  }
-
-  res.send("Account created successfully!");
+app.use((req, res) => {
+  res.status(404).json({ success: false, message: "Route not found." });
 });
 
 // Start server
