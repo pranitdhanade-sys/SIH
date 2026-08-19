@@ -194,6 +194,16 @@ button:active {
   box-shadow: none;
 }
 
+.form-message {
+  min-height: 1.5em;
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-message.error { color: #b00020; }
+.form-message.success { color: #0a6e2b; }
+
 .login-link {
   border-top: 4px solid var(--black);
   margin-top: 32px;

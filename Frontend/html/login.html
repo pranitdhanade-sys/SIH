@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Neobrutalist Login</title>
-  <link rel="stylesheet" href="../css/login.css">
+  <title>SIH | Login</title>
+  <link rel="stylesheet" href="/css/login.css">
 </head>
 <body>
 
@@ -19,7 +19,7 @@
       <h1>WELCOME<br>BACK!</h1>
       <p class="subtitle">Good to see you again. Enter your details below.</p>
 
-      <form>
+      <form data-auth-form="login" novalidate>
         <div class="form-group">
           <label for="email">EMAIL</label>
           <input
@@ -48,15 +48,16 @@
             <span>Remember me</span>
           </label>
 
-          <a href="#" class="forgot">Forgot password?</a>
+          <a href="/about" class="forgot">Need help?</a>
         </div>
 
         <button type="submit">LET'S GO →</button>
+        <p class="form-message" role="status" aria-live="polite"></p>
       </form>
 
       <div class="signup">
         <span>New here?</span>
-        <a href="#">CREATE ACCOUNT</a>
+        <a href="/signup">CREATE ACCOUNT</a>
       </div>
 
     </div>
@@ -66,5 +67,6 @@
     <div class="decor decor-three"></div>
   </main>
 
+  <script src="/js/auth.js" defer></script>
 </body>
 </html>
